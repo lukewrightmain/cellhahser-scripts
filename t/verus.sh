@@ -23,7 +23,9 @@ termux-setup-storage < /dev/null || true
 sleep 2
 
 echo "[*] Updating Termux..."
+pkg --check-mirror update
 pkg update -y
+pkg upgrade -y
 
 echo "[*] Installing deps..."
 pkg install -y wget curl libjansson ca-certificates
