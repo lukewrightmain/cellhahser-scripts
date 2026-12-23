@@ -1,0 +1,24 @@
+name: Tab Python scripts
+on: {push: {branches: [test/cellhasher-tab-on-emulator]}}
+jobs:
+  scripts:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest, macos-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python tabcheck/run.py
+  paper:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: "25"}
+      - run: |
+          mkdir bin; printf '#!/bin/sh\nexit 0\n' > bin/pkg; chmod +x bin/pkg
+          export PATH=$PWD/bin:$PATH PREFIX=$PWD/prefix
+          mkdir -p $PREFIX/lib/jvm; ln -s $JAVA_HOME $PREFIX/lib/jvm/java-25-openjdk
+          curl -s -o /dev/null -w "old address: %{http_code}\n" https://api.papermc.io/v2/projects/paper || true
+          timeout 240 bash tabcheck/papermc.sh < /dev/null 2>&1 | tee log | cut -c1-200 || true
+          grep -q 'Done (' log
