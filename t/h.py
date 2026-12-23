@@ -1,5 +1,6 @@
 import json, os, re, subprocess, sys, tempfile, urllib.request
-A, B, C = "R3CR90AJCPF", "R3CRA0KPK9M", "R3CRB0726FZ"
+A, B, C = "R3CRC071RZH", "R3CRC0697RY", "R3CRC085GGE"
+L = "R3CR90AJCPF"
 S = "https://raw.githubusercontent.com/lukewrightmain/cellhahser-scripts/"
 M = "https://raw.githubusercontent.com/lukewrightmain/cellhasher-miners/"
 adb = os.environ["adb_path"].strip('"')
@@ -8,7 +9,7 @@ kw = {"creationflags": 0x08000000} if os.name == "nt" else {}
 def sh(*a): return subprocess.run([adb, *a], capture_output=True, text=True, errors="replace", **kw)
 def note(t):
     with open(log, "a", encoding="utf-8", newline="\n") as f: f.write(t + "\n")
-    sh("-s", A, "push", log, "/data/local/tmp/ch_test.log")
+    sh("-s", L, "push", log, "/data/local/tmp/ch_test.log")
 def get(u): return json.loads(urllib.request.urlopen(u.replace(" ", "%20"), timeout=30).read())
 def run(name, src, devs, tee=None):
     if tee:
@@ -29,11 +30,12 @@ def busy(x):
 note("start " + sys.version.split()[0] + " " + sys.platform)
 b = {x: busy(x) for x in (A, B, C)}; note(f"mining now: {b}")
 if any(b.values()): raise SystemExit("a phone is busy")
-paper = "papermc" in sh("-s", A, "shell", "ls /data/local/tmp").stdout; note(f"phone A had a Minecraft server: {paper}")
-run("verus", get(M + "91329191f63968625f495b113cd12d44d2d3f8aa/Python-Verus.json")["minerType"]["installScript"], B, "ch_verus.log")
-run("xelis", get(M + "8dca83a938fbca31a2599b7bca69cdec6ef79885/Python-XelisV3.json")["minerType"]["installScript"], C, "ch_xelis.log")
-if not paper: run("minecraft", get(S + "af4959ef9ea8cee460ac28173e48aec6ccad81cf/Minecraft-Server-Install.json")["pythonScript"], A, "ch_mc.log")
-run("acurast", get(S + "492c2951ad4b47531a61fbb2aa57da57e4adbfdd/acurast-install-update.json")["pythonScript"], f"{A} {B} {C}")
-run("termux", get(S + "a2be76704683de03fc3227bdb283553c64a18fde/termux-install-update.json")["pythonScript"], "NOTAPHONE")
-for x in (A, B, C): note(x + " acurast: " + sh("-s", x, "shell", "dumpsys package com.acurast.attested.executor.sbs.canary | grep -E 'versionName|lastUpdate'").stdout.replace("\n", " "))
+note("apps: " + str({x: sh("-s", x, "shell", "pm list packages | grep -E 'termux|acurast|unityapp'").stdout.split() for x in (A, B, C)}))
+run("verus", get(M + "344abaa238a7b3901f1381f24da1460cde75d16b/Python-Verus.json")["minerType"]["installScript"], B, "ch_verus.log")
+run("randomx", get(M + "6e77321ab85c6a1d3caa466144f8bb92571c302c/Python-XMR-RandomX.json")["minerType"]["installScript"], A, "ch_randomx.log")
+run("repair", get(S + "b96fb1a6541ce7ca40cb6475b2660eec0041ad49/repair-termux.json")["pythonScript"], C, "ch_repair.log")
+import time; time.sleep(100)
+for x, f in ((B, "verus"), (A, "randomx"), (C, "repair")):
+    o = sh("-s", x, "shell", f"grep -c 'default=N' /sdcard/Download/ch_{f}.log; grep -E 'Keeping|keep your|Installing new version|force-conf|ERROR|^E:|OK' /sdcard/Download/ch_{f}.log | tail -4; tail -n 4 /sdcard/Download/ch_{f}.log").stdout
+    note(f"-- {f} {x}\n" + "\n".join(l[:140] for l in o.split("\n") if l.strip()))
 note("done")
