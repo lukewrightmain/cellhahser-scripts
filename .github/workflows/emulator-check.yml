@@ -1,0 +1,27 @@
+name: Cellhasher tab scripts on an emulator
+on:
+  push:
+    branches: [test/cellhasher-tab-on-emulator]
+permissions:
+  contents: read
+jobs:
+  nocode:
+    strategy:
+      fail-fast: false
+      matrix:
+        script: [debloat-orbic.json, optimize.json, remove-work-profile.json, wifi-cleanup.json]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disk-size: 2048M
+          script: bash emu/go.sh "${{ matrix.script }}"
