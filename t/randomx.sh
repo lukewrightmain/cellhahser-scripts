@@ -16,6 +16,7 @@ fi
 
 echo "[*] Updating Termux packages..."
 pkg update -y
+pkg upgrade -y
 
 echo "[*] Installing dependencies..."
 pkg install -y git ca-certificates
