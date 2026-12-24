@@ -20,18 +20,28 @@ names=["Acurast (Canary-Lite)","Minecraft-Server-Install","Unity Install And Upd
 B="https://%s.badssl.com/"
 cases=[("good",None,None)]
 if not only_good: cases+=[(k,k,None) for k in("self-signed","expired","wrong.host","untrusted-root")]+[("bad file",None,"expired")]
-bad=0; shown=set()
+# Shared test machines run into GitHub's hourly limit, so their API calls are signed
+PRE='''import time as _t, urllib.request as _u, os as _o
+_t.sleep=lambda *_:None
+_R=_u.Request
+def _req(url,headers={}):
+    r=_R(url,headers=headers)
+    if url.startswith("https://api.github.com/"): r.add_unredirected_header("Authorization","Bearer "+_o.environ["GH_TOKEN"])
+    return r
+_u.Request=_req
+'''
+bad=0
 for n in names:
     src=json.load(open(os.path.join(root,n+".json"),encoding="utf-8-sig"))["pythonScript"].replace("\r\n","\n")
     for label,rel,apk in cases:
         s=src
         if rel: s,c=re.subn(r'(?m)^(GITHUB_API_URL|UNITY_RELEASES_URL) = .*',lambda m:m[1]+' = "%s"'%(B%rel),s); assert c==1
         if apk:
-            s=s.replace('selected_asset["browser_download_url"]','"%s"'%(B%apk)).replace('asset["browser_download_url"]','"%s"'%(B%apk)); assert s!=src
+            s=s.replace('selected_asset["browser_download_url"]','"%s"'%(B%apk)).replace('asset["browser_download_url"]','"%s"'%(B%apk)); assert s!=src or n.startswith("Unity")
         # Unity's own site does not answer, so its download step gets another real APK
         if n.startswith("Unity") and not rel:
             s,c=re.subn(r"= get_latest_unity_apk\(\)",lambda m:'= ("%s","u.apk")'%(B%apk if apk else "https://github.com/termux/termux-app/releases/download/v0.118.0/termux-app_v0.118.0+github-debug_arm64-v8a.apk"),s); assert c==1
-        p=os.path.join(d,"temp_script.py"); open(p,"w",encoding="utf-8").write("import time as _t; _t.sleep=lambda *_:None\n"+s)
+        p=os.path.join(d,"temp_script.py"); open(p,"w",encoding="utf-8").write(PRE+s)
         for _ in range(6):  # badssl.com drops some connections
             open(log,"w").close()
             r=subprocess.run([sys.executable,p],env={**os.environ,"devices":"PHONE1","adb_path":adb,"PYTHONIOENCODING":"utf-8"},capture_output=True)
