@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "id": "assistant-team",
+  "name": "AI assistant team",
+  "description": "Every phone is the same helper. It answers questions, reads documents and pictures, and writes texts. Works from 1 phone up, and more phones read long documents and several pictures faster. Check important results yourself.",
+  "author": "Cellhasher",
+  "groups": [
+    {
+      "name": "Assistant",
+      "phones": "rest",
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Answers questions, reads documents and pictures, writes texts",
+        "instructions": "You are a helpful assistant. Answer first, then explain briefly in plain words. When you get a text or a picture, use only what is in it, copy names, numbers and dates exactly, and say what is missing instead of guessing.",
+        "lead": true,
+        "sees": true
+      }
+    }
+  ]
+}
