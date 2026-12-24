@@ -15,6 +15,46 @@
       "type": "choice",
       "options": [
         {
+          "value": "qwen3.5:0.8b",
+          "label": "Qwen3.5 0.8B, sees pictures",
+          "needs": {
+            "ramGb": 4,
+            "storageGb": 2
+          }
+        },
+        {
+          "value": "qwen3.5:2b",
+          "label": "Qwen3.5 2B, sees pictures",
+          "needs": {
+            "ramGb": 6,
+            "storageGb": 3
+          }
+        },
+        {
+          "value": "granite4.2:3b",
+          "label": "Granite 4.2 3B, plans and uses tools",
+          "needs": {
+            "ramGb": 6,
+            "storageGb": 3
+          }
+        },
+        {
+          "value": "qwen3.5:4b",
+          "label": "Qwen3.5 4B, sees pictures",
+          "needs": {
+            "ramGb": 8,
+            "storageGb": 4
+          }
+        },
+        {
+          "value": "qwen3.5:9b",
+          "label": "Qwen3.5 9B, sees pictures",
+          "needs": {
+            "ramGb": 12,
+            "storageGb": 7
+          }
+        },
+        {
           "value": "qwen3:0.6b",
           "label": "Qwen3 0.6B",
           "needs": {
@@ -134,5 +174,9 @@
       "type": "termux",
       "script": "set -e\npkg update -y\npkg upgrade -y\npkg install -y ollama curl\npkill -x ollama || true\nsleep 2\nOLLAMA_HOST=\"$CH_ACCESS\" nohup ollama serve > \"$HOME/ollama.log\" 2>&1 &\nfor i in $(seq 60); do\n  curl -sf http://127.0.0.1:11434/api/version > /dev/null && break\n  sleep 1\ndone\necho \"Downloading $CH_MODEL\"\nollama pull \"$CH_MODEL\" > \"$HOME/ollama-pull.log\" 2>&1 || { tail -c 300 \"$HOME/ollama-pull.log\"; exit 1; }\necho \"Trying $CH_MODEL\"\nanswer=$(curl -sS http://127.0.0.1:11434/api/generate -d \"{\\\"model\\\":\\\"$CH_MODEL\\\",\\\"prompt\\\":\\\"Hi\\\",\\\"stream\\\":false,\\\"options\\\":{\\\"num_predict\\\":1}}\")\ncase \"$answer\" in\n  *'\"done\":true'*) echo \"$CH_MODEL works\" ;;\n  *) echo \"$CH_MODEL is downloaded but does not run: $answer\"; exit 1 ;;\nesac\n"
     }
-  ]
+  ],
+  "chat": {
+    "port": 11434,
+    "model": "model"
+  }
 }

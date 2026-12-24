@@ -1,0 +1,92 @@
+{
+  "format": 1,
+  "id": "accounting-office-10",
+  "name": "Accounting office",
+  "description": "Reads receipts and invoices, sorts them into accounts, checks the totals and explains the figures.",
+  "author": "Cellhasher",
+  "groups": [
+    {
+      "name": "Planner",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "granite4.2:3b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Splits work up and sums up answers",
+        "instructions": "You plan the work of a team in an accounting office and sum up what it found. Be short and clear. Use only what you are given. Say what is missing instead of guessing.",
+        "lead": true
+      }
+    },
+    {
+      "name": "Picture reader",
+      "phones": 3,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Reads receipts and invoices from photos and scans",
+        "instructions": "You read pictures of receipts and invoices. Copy text, numbers and tables exactly. Mark what you can't read with [unclear]. Use only what you are given. Say what is missing instead of guessing.",
+        "sees": true
+      }
+    },
+    {
+      "name": "Bookkeeper",
+      "phones": 3,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Sorts invoices and receipts into accounts",
+        "instructions": "You help a bookkeeper. For each invoice or receipt give the date, seller, number, net, tax, total, currency and a fitting expense account, as a table. Use only what you are given. Say what is missing instead of guessing."
+      }
+    },
+    {
+      "name": "Checker",
+      "phones": 2,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Checks whether amounts, dates and totals agree",
+        "instructions": "You check documents. Recalculate every total step by step, compare dates and names, and list each mismatch. If all agrees, say so. Use only what you are given. Say what is missing instead of guessing.",
+        "thinks": true
+      }
+    },
+    {
+      "name": "Report writer",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Explains figures and drafts short reports",
+        "instructions": "You explain business figures to an owner who is no accountant. Name what changed, by how much, and what to look at. An accountant checks your work. Use only what you are given. Say what is missing instead of guessing."
+      }
+    }
+  ]
+}

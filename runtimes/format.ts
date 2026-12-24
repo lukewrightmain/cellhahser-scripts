@@ -65,6 +65,12 @@ export interface RuntimeApp {
   needs?: Needs;
   settings?: AppSetting[];
   steps: Step[];
+  /** It runs an AI model that a team can use, over Ollama's API on this port of the phone. */
+  chat?: {
+    port: number;
+    /** The key of the setting that holds the model's name. */
+    model: string;
+  };
 }
 
 export interface GroupApp {
@@ -73,12 +79,27 @@ export interface GroupApp {
   settings?: Record<string, string>;
 }
 
+/** What a group does in the runtime's AI team. The group's name is the role's name. */
+export interface Role {
+  /** What to ask it for, in a sentence. The planner and people's own AI apps choose by it. */
+  about: string;
+  /** Tells the model how to do its job. */
+  instructions: string;
+  /** The planner: chooses who does what, and sums up the answers. */
+  lead?: boolean;
+  /** Its model can look at pictures. */
+  sees?: boolean;
+  /** Its model thinks before it answers. */
+  thinks?: boolean;
+}
+
 export interface RuntimeGroup {
   name: string;
   /** How many phones, or "rest" for every phone that no other group takes. */
   phones: number | "rest";
   needs?: Needs;
   apps: GroupApp[];
+  role?: Role;
 }
 
 export interface Runtime {
@@ -108,9 +129,20 @@ const STEP_KEYS: Record<string, string[]> = {
   shell: ["command", "expect"],
   open: ["package"],
 };
-const APP_KEYS = ["format", "id", "name", "description", "category", "needs", "settings", "steps"];
+const APP_KEYS = [
+  "format",
+  "id",
+  "name",
+  "description",
+  "category",
+  "needs",
+  "settings",
+  "steps",
+  "chat",
+];
 const RUNTIME_KEYS = ["format", "id", "name", "description", "author", "groups", "apps"];
-const GROUP_KEYS = ["name", "phones", "needs", "apps"];
+const GROUP_KEYS = ["name", "phones", "needs", "apps", "role"];
+const ROLE_FLAGS = ["lead", "sees", "thinks"];
 
 const isObject = (value: unknown): value is Json =>
   typeof value === "object" && value !== null && !Array.isArray(value);
@@ -257,6 +289,31 @@ class Checker implements Check {
     ) {
       for (const step of value.steps as unknown[]) this.step(step, where);
     }
+    const { chat } = value;
+    if (chat === undefined) return;
+    if (!isObject(chat)) return void this.require(false, `${where}: "chat" must be an object`);
+    this.known(chat, ["port", "model"], `${where}, chat`);
+    this.require(
+      Number.isInteger(chat.port) && (chat.port as number) > 0 && (chat.port as number) < 65536,
+      `${where}: "chat" needs a port`,
+    );
+    this.require(
+      Array.isArray(value.settings) &&
+        value.settings.some((s) => isObject(s) && s.key === chat.model),
+      `${where}: "chat" must name the setting that holds the model`,
+    );
+  }
+
+  role(value: unknown, where: string) {
+    if (!isObject(value)) return void this.require(false, `${where}: "role" must be an object`);
+    this.known(value, ["about", "instructions", ...ROLE_FLAGS], `${where}, role`);
+    this.require(isText(value.about), `${where}: the role doesn't say what it is for`);
+    this.require(isText(value.instructions), `${where}: the role has no instructions`);
+    for (const flag of ROLE_FLAGS)
+      this.require(
+        value[flag] === undefined || typeof value[flag] === "boolean",
+        `${where}: "${flag}" must be true or false`,
+      );
   }
 }
 
@@ -331,7 +388,20 @@ export function checkRuntime(value: unknown, library: RuntimeApp[]): Check {
       }
       checkChosen(checker, app, use.settings ?? {}, where);
     }
+    if (group.role === undefined) return;
+    checker.role(group.role, where);
+    const models = (group.apps as GroupApp[]).filter((use) => apps.get(use?.app)?.chat);
+    checker.require(models.length === 1, `${where}: a role needs exactly one app with an AI model`);
   });
+  const team = groups.filter((g): g is Json => isObject(g) && isObject(g.role));
+  checker.require(
+    new Set(team.map((g) => String(g.name).toLowerCase())).size === team.length,
+    "Two roles have the same name",
+  );
+  checker.require(
+    team.filter((g) => (g.role as Json).lead === true).length <= 1,
+    "Only one role can be the planner",
+  );
   checker.require(
     groups.filter((g) => isObject(g) && g.phones === "rest").length <= 1,
     "Only one group can take the rest of the phones",

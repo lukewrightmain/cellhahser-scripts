@@ -1,0 +1,108 @@
+{
+  "format": 1,
+  "id": "support-center-20",
+  "name": "Support center",
+  "description": "Customer support for a full box: many messages at once, in several languages. A person sends the answers.",
+  "author": "Cellhasher",
+  "groups": [
+    {
+      "name": "Planner",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "granite4.2:3b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Splits work up and sums up answers",
+        "instructions": "You plan the work of a team in a support center and sum up what it found. Be short and clear. Use only what you are given. Say what is missing instead of guessing.",
+        "lead": true
+      }
+    },
+    {
+      "name": "Sorter",
+      "phones": 4,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:2b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Sorts customer messages by topic and urgency",
+        "instructions": "You sort customer messages. For each give the topic, how urgent it is (now, today, later) and one sentence on what is wanted. Use only what you are given. Say what is missing instead of guessing."
+      }
+    },
+    {
+      "name": "Picture reader",
+      "phones": 2,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Reads screenshots and photos from customers from photos and scans",
+        "instructions": "You read pictures of screenshots and photos from customers. Copy text, numbers and tables exactly. Mark what you can't read with [unclear]. Use only what you are given. Say what is missing instead of guessing.",
+        "sees": true
+      }
+    },
+    {
+      "name": "Reply writer",
+      "phones": 7,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Drafts answers to customers",
+        "instructions": "You draft answers to customers. Be friendly, short and honest. Answer every question. Never promise refunds, dates or prices that you were not given. Use only what you are given. Say what is missing instead of guessing."
+      }
+    },
+    {
+      "name": "Hard cases",
+      "phones": 2,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Thinks through complaints and difficult customers",
+        "instructions": "You handle complaints. Work out what went wrong, what the customer wants, what is fair, and what a person must decide. Then draft an answer. Use only what you are given. Say what is missing instead of guessing.",
+        "thinks": true
+      }
+    },
+    {
+      "name": "Translator",
+      "phones": 4,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Translates text",
+        "instructions": "You translate. Keep names, numbers and formatting. If no language is named, translate to English. Give only the translation. Use only what you are given. Say what is missing instead of guessing."
+      }
+    }
+  ]
+}

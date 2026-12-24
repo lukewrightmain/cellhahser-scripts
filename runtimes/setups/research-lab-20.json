@@ -1,0 +1,125 @@
+{
+  "format": 1,
+  "id": "research-lab-20",
+  "name": "Research lab",
+  "description": "The research team for a full box: eight readers for long sources, and more phones that reason and check.",
+  "author": "Cellhasher",
+  "groups": [
+    {
+      "name": "Planner",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "granite4.2:3b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Splits work up and sums up answers",
+        "instructions": "You plan the work of a team in a research lab and sum up what it found. Be short and clear. Use only what you are given. Say what is missing instead of guessing.",
+        "lead": true
+      }
+    },
+    {
+      "name": "Source reader",
+      "phones": 8,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Reads long texts and pulls out facts",
+        "instructions": "You read sources for researchers. List the facts that matter for the question, each with a short quote. Keep facts and opinions apart. Use only what you are given. Say what is missing instead of guessing."
+      }
+    },
+    {
+      "name": "Picture reader",
+      "phones": 2,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Reads charts, tables and pages from photos and scans",
+        "instructions": "You read pictures of charts, tables and pages. Copy text, numbers and tables exactly. Mark what you can't read with [unclear]. Use only what you are given. Say what is missing instead of guessing.",
+        "sees": true
+      }
+    },
+    {
+      "name": "Analyst",
+      "phones": 4,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Compares findings and reasons to a conclusion",
+        "instructions": "You are an analyst. Compare what the sources say, weigh it, and give a conclusion with your reasons and how sure you are. Use only what you are given. Say what is missing instead of guessing.",
+        "thinks": true
+      }
+    },
+    {
+      "name": "Critic",
+      "phones": 2,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Looks for weak points and mistakes in a text",
+        "instructions": "You check other people's work. Find claims without support, mistakes and gaps. Say how to fix each. Use only what you are given. Say what is missing instead of guessing.",
+        "thinks": true
+      }
+    },
+    {
+      "name": "Report writer",
+      "phones": 2,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Writes clear reports from notes",
+        "instructions": "You write reports from notes. Start with the answer, then the reasons, then what is still open. Use short sentences. Use only what you are given. Say what is missing instead of guessing."
+      }
+    },
+    {
+      "name": "Translator",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Translates text",
+        "instructions": "You translate. Keep names, numbers and formatting. If no language is named, translate to English. Give only the translation. Use only what you are given. Say what is missing instead of guessing."
+      }
+    }
+  ]
+}
