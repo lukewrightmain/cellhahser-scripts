@@ -1,0 +1,36 @@
+name: Certificate checks
+on: {push: {branches: [test/check-download-certificates]}}
+jobs:
+  scripts:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, windows-latest, macos-latest], python: ["3.10", "3.14"]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "${{ matrix.python }}"}
+      - run: python certcheck/run.py
+  mac-python-org:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsSLo /tmp/py.pkg https://www.python.org/ftp/python/3.13.1/python-3.13.1-macos11.pkg
+          sudo installer -pkg /tmp/py.pkg -target /
+          P=/Library/Frameworks/Python.framework/Versions/3.13; ls -l $P/etc/openssl || true
+          sudo rm -f $P/etc/openssl/cert.pem
+          unset SSL_CERT_FILE
+          echo "plain Python, no help:"; $P/bin/python3 -c "import urllib.request as u; print(u.urlopen('https://api.github.com').status)" 2>&1 | tail -1
+          $P/bin/python3 certcheck/run.py
+  windows-missing-root:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - shell: pwsh
+        run: |
+          reg delete HKLM\SOFTWARE\Policies\Microsoft\SystemCertificates\AuthRoot /v DisableRootAutoUpdate /f
+          foreach ($st in 'Root','AuthRoot') { ls Cert:\LocalMachine\$st | ? Subject -match 'ISRG Root|Sectigo|USERTrust|AAA Certificate|DigiCert' | Remove-Item }
+          python -c "import urllib.request as u; print(u.urlopen('https://api.github.com').status)" 2>&1 | Select -Last 1
+          python certcheck/run.py good
+          exit $LASTEXITCODE
