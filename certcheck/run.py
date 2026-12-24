@@ -24,8 +24,8 @@ if not only_good: cases+=[(k,k,None) for k in("self-signed","expired","wrong.hos
 PRE='''import time as _t, urllib.request as _u, os as _o
 _t.sleep=lambda *_:None
 _R=_u.Request
-def _req(url,headers={}):
-    r=_R(url,headers=headers)
+def _req(url,**k):
+    r=_R(url,**k)
     if url.startswith("https://api.github.com/"): r.add_unredirected_header("Authorization","Bearer "+_o.environ["GH_TOKEN"])
     return r
 _u.Request=_req

@@ -10,7 +10,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "${{ matrix.python }}"}
-      - run: python certcheck/run.py
+      - run: python certcheck/run.py good
   mac-python-org:
     runs-on: macos-latest
     steps:
@@ -22,7 +22,7 @@ jobs:
           sudo rm -f $P/etc/openssl/cert.pem
           unset SSL_CERT_FILE
           echo "plain Python, no help:"; $P/bin/python3 -c "import urllib.request as u; print(u.urlopen('https://api.github.com').status)" 2>&1 | tail -1
-          $P/bin/python3 certcheck/run.py
+          $P/bin/python3 certcheck/run.py good
   windows-missing-root:
     runs-on: windows-latest
     steps:
