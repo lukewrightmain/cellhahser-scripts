@@ -47,6 +47,8 @@ steps below. For example, an app that comes as an APK:
 - Settings reach scripts as variables: `model` is `$CH_MODEL`. Always put them in quotes. `personal` ones are asked at
   setup and never shared. The options of a `choice` can have `needs` of their own.
 - Steps run again when someone presses Retry, so each one must work a second time.
+- During a setup over USB, `$https_proxy` leads through the computer, which is faster than twenty phones on one WiFi. Most
+  programs use it by themselves. It closes afterwards, so `unset https_proxy` before you start a program that stays.
 - Start a program that should keep running with `nohup program > "$HOME/program.log" 2>&1 &`.
 - `needs`: `ramGb` as the phone is sold, `storageGb` free, `android` at least, `models` as starts of model numbers.
 
