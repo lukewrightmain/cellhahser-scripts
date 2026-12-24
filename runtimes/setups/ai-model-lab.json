@@ -1,0 +1,129 @@
+{
+  "format": 1,
+  "id": "ai-model-lab",
+  "name": "AI model lab",
+  "description": "Ten phones, ten different AI models. Good for comparing them, or for giving each job its own model.",
+  "author": "Cellhasher",
+  "groups": [
+    {
+      "name": "Tiny Qwen",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3:0.6b"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tiny Llama",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "llama3.2:1b"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tiny Gemma",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "gemma3:1b"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Small DeepSeek",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "deepseek-r1:1.5b"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Small Qwen",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3:1.7b"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Llama",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "llama3.2:3b"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Qwen",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3:4b"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Phi",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "phi4-mini"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Gemma",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "gemma3:4b"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Picture reader",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3-vl:4b-instruct"
+          }
+        }
+      ]
+    }
+  ]
+}

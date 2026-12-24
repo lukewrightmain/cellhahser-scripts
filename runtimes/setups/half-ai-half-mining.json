@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "id": "half-ai-half-mining",
+  "name": "Half AI, half mining",
+  "description": "For a box of 20 phones with 8 GB or more, such as the Fold 3. Ten phones run three AI models, the other ten mine Monero.",
+  "author": "Cellhasher",
+  "groups": [
+    {
+      "name": "Chat",
+      "phones": 4,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3:4b"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Picture reader",
+      "phones": 3,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3-vl:4b-instruct"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fast answers",
+      "phones": 3,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "llama3.2:3b"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Miners",
+      "phones": 10,
+      "apps": [
+        {
+          "app": "monero-miner"
+        }
+      ]
+    }
+  ]
+}
