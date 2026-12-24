@@ -25,6 +25,12 @@ Scripts in this repo are loaded directly into the **Cellhasher Scripts** tab ins
 
 ---
 
+## Runtimes
+
+Setups for a whole box of phones, shown on the **Runtimes** page. See [runtimes/README.md](runtimes/README.md).
+
+---
+
 ## Script JSON Format
 
 All scripts use this JSON format. The app exports scripts in this exact format when you use the Submit button.

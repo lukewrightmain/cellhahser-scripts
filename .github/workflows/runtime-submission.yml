@@ -1,0 +1,58 @@
+name: Runtime submission
+
+# Cellhasher's Submit button opens an issue that holds a runtime. This checks it and turns it into a pull request.
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency: runtime-submission-${{ github.event.issue.number }}
+
+jobs:
+  submission:
+    if: startsWith(github.event.issue.title, '[Runtime Submission]') && github.event.issue.state == 'open'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      # Anyone can write these. Use them only as quoted variables, never inside ${{ }} in a script.
+      ISSUE_TITLE: ${{ github.event.issue.title }}
+      ISSUE_BODY: ${{ github.event.issue.body }}
+      ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+      ISSUE: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check the runtime and open a pull request
+        run: |
+          if ! node runtimes/submission.ts > "$RUNNER_TEMP/text.md"; then
+            { echo "This runtime can't be added yet:"; echo; cat "$RUNNER_TEMP/text.md"
+              echo; echo "Edit the issue to try again."; } > "$RUNNER_TEMP/comment.md"
+            gh issue comment "$ISSUE" --body-file "$RUNNER_TEMP/comment.md"
+            exit 0
+          fi
+          printf '\nCloses #%s\n' "$ISSUE" >> "$RUNNER_TEMP/text.md"
+
+          branch="submission/$ISSUE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add runtimes/setups
+          git commit -m "Add a submitted runtime (#$ISSUE)"
+          git push --force origin "$branch"
+
+          # An edited issue updates the pull request it already has
+          if [ "$(gh pr list --head "$branch" --json number --jq length)" != 0 ]; then exit 0; fi
+          title="Runtime: ${ISSUE_TITLE#\[Runtime Submission\] }"
+          if gh pr create --head "$branch" --base main --title "$title" --body-file "$RUNNER_TEMP/text.md"; then
+            gh issue comment "$ISSUE" --body "Thanks! The runtime is valid and waits for review."
+          else
+            # The repository setting "Allow GitHub Actions to create and approve pull requests" is off
+            gh issue comment "$ISSUE" --body "Thanks! The runtime is valid. For the team: https://github.com/$GH_REPO/compare/main...$branch?expand=1"
+          fi

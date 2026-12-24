@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "id": "monero-miner",
+  "name": "Monero miner",
+  "description": "Mines Monero (RandomX) with XMRig in Termux.",
+  "category": "Mining",
+  "needs": {
+    "android": 8,
+    "ramGb": 4,
+    "storageGb": 2
+  },
+  "settings": [
+    {
+      "key": "wallet",
+      "label": "Monero wallet address",
+      "type": "text",
+      "personal": true
+    },
+    {
+      "key": "pool",
+      "label": "Pool",
+      "type": "text",
+      "default": "pool.supportxmr.com:3333",
+      "help": "Address and port of the pool."
+    },
+    {
+      "key": "threads",
+      "label": "Processor cores",
+      "type": "text",
+      "default": "4",
+      "help": "4 is best on most phones: only the big cores."
+    },
+    {
+      "key": "worker",
+      "label": "Worker name",
+      "type": "text",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "type": "termux",
+      "script": "set -e\npkg update -y\npkg upgrade -y\npkg install -y git libuv ca-certificates\nif [ -d \"$HOME/xmrig/.git\" ]; then\n  git -C \"$HOME/xmrig\" pull --ff-only\nelse\n  rm -rf \"$HOME/xmrig\"\n  git clone --depth 1 https://github.com/lukewrightmain/xmrig \"$HOME/xmrig\"\nfi\ncd \"$HOME/xmrig\"\nchmod +x xmrig\npkill -x xmrig || true\nsleep 2\nnohup ./xmrig -o \"$CH_POOL\" -u \"$CH_WALLET\" -p \"${CH_WORKER:-x}\" -k -t \"$CH_THREADS\" --no-color > \"$HOME/xmrig.log\" 2>&1 &\nminer=$!\nfor i in $(seq 60); do\n  sleep 2\n  grep -q \"new job\" \"$HOME/xmrig.log\" && { echo \"Mining\"; exit 0; }\n  kill -0 \"$miner\" 2>/dev/null || break\ndone\nkill \"$miner\" 2>/dev/null || true\necho \"The miner got no work from $CH_POOL\"\ntail -c 200 \"$HOME/xmrig.log\"\nexit 1\n"
+    }
+  ]
+}
