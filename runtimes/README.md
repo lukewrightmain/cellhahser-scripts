@@ -47,8 +47,34 @@ steps below. For example, an app that comes as an APK:
 - Settings reach scripts as variables: `model` is `$CH_MODEL`. Always put them in quotes. `personal` ones are asked at
   setup and never shared. The options of a `choice` can have `needs` of their own.
 - Steps run again when someone presses Retry, so each one must work a second time.
+- During a setup over USB, `$https_proxy` leads through the computer, which is faster than twenty phones on one WiFi. Most
+  programs use it by themselves. It closes afterwards, so `unset https_proxy` before you start a program that stays.
 - Start a program that should keep running with `nohup program > "$HOME/program.log" 2>&1 &`.
 - `needs`: `ramGb` as the phone is sold, `storageGb` free, `android` at least, `models` as starts of model numbers.
+
+## Make an AI team
+
+A group with a `role` becomes part of the runtime's AI team. People ask the team on the Runtimes page, or from Claude
+Code, Codex or Hermes. The orchestrator, which is Cellhasher or one phone of the box, gives each task to the phones whose
+role fits.
+
+```json
+{
+  "name": "Contract reader",
+  "phones": 3,
+  "apps": [{ "app": "ai-model", "settings": { "model": "qwen3.5:4b" } }],
+  "role": {
+    "about": "Finds duties, dates and money in contracts",
+    "instructions": "You read contracts. For each point give the clause number and a short quote."
+  }
+}
+```
+
+- `about` is what others choose the role by. `instructions` tell the model how to do its job.
+- `"lead": true` is for one group at most: the planner, which splits tasks up and sums up the answers.
+- `"sees": true` if its model can look at pictures. `"thinks": true` lets it think first, which is better and much slower.
+- The group needs exactly one app with `chat`, which says on which `port` its model answers (Ollama's API) and which
+  setting holds the `model`.
 
 ## Keep old and new versions working
 

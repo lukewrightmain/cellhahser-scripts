@@ -1,0 +1,108 @@
+{
+  "format": 1,
+  "id": "software-team-10",
+  "name": "Software team",
+  "description": "Writes small code, reviews it, reads logs and writes docs. Made to help Claude Code, Codex or Hermes with the simple work.",
+  "author": "Cellhasher",
+  "groups": [
+    {
+      "name": "Planner",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "granite4.2:3b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Splits work up and sums up answers",
+        "instructions": "You plan the work of a team in a software team and sum up what it found. Be short and clear. Use only what you are given. Say what is missing instead of guessing.",
+        "lead": true
+      }
+    },
+    {
+      "name": "Coder",
+      "phones": 3,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Writes small functions and scripts",
+        "instructions": "You write code. Give complete, simple code that runs, and one sentence on how to use it. Follow the style of code you are shown. Use only what you are given. Say what is missing instead of guessing."
+      }
+    },
+    {
+      "name": "Code reviewer",
+      "phones": 2,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Looks for bugs and unsafe code",
+        "instructions": "You review code. List real bugs and unsafe parts, the worst first, each with the line and a fix. Don't comment on style. Use only what you are given. Say what is missing instead of guessing.",
+        "thinks": true
+      }
+    },
+    {
+      "name": "Log reader",
+      "phones": 2,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:2b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Finds errors and their cause in logs",
+        "instructions": "You read logs. Give the first real error, what most likely caused it and the lines that show it. Skip noise. Use only what you are given. Say what is missing instead of guessing."
+      }
+    },
+    {
+      "name": "Docs writer",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Writes guides, release notes and tickets",
+        "instructions": "You write documentation for software. Use short steps and examples. Describe only what the code or notes show. Use only what you are given. Say what is missing instead of guessing."
+      }
+    },
+    {
+      "name": "Picture reader",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Reads screenshots and diagrams from photos and scans",
+        "instructions": "You read pictures of screenshots and diagrams. Copy text, numbers and tables exactly. Mark what you can't read with [unclear]. Use only what you are given. Say what is missing instead of guessing.",
+        "sees": true
+      }
+    }
+  ]
+}

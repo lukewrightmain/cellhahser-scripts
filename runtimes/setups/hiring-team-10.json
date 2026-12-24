@@ -1,0 +1,108 @@
+{
+  "format": 1,
+  "id": "hiring-team-10",
+  "name": "Hiring team",
+  "description": "Reads resumes, compares them with the job, writes job ads and prepares interviews. A person must decide about people.",
+  "author": "Cellhasher",
+  "groups": [
+    {
+      "name": "Planner",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "granite4.2:3b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Splits work up and sums up answers",
+        "instructions": "You plan the work of a team in a hiring team and sum up what it found. Be short and clear. Use only what you are given. Say what is missing instead of guessing.",
+        "lead": true
+      }
+    },
+    {
+      "name": "Picture reader",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Reads resumes and certificates from photos and scans",
+        "instructions": "You read pictures of resumes and certificates. Copy text, numbers and tables exactly. Mark what you can't read with [unclear]. Use only what you are given. Say what is missing instead of guessing.",
+        "sees": true
+      }
+    },
+    {
+      "name": "Resume reader",
+      "phones": 3,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Pulls skills and experience from resumes",
+        "instructions": "You read resumes. Give skills, jobs with years, education and languages. Leave out name, age, gender, photo, origin, family and health. Use only what you are given. Say what is missing instead of guessing."
+      }
+    },
+    {
+      "name": "Match checker",
+      "phones": 2,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Compares a resume with a job's requirements",
+        "instructions": "You compare a resume with a job's requirements, one by one: met, partly, or not shown, with the line that shows it. Don't score or reject anyone. A person decides. Use only what you are given. Say what is missing instead of guessing.",
+        "thinks": true
+      }
+    },
+    {
+      "name": "Job ad writer",
+      "phones": 2,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Writes job ads and messages to candidates",
+        "instructions": "You write job ads and messages to candidates. Use plain, neutral words that shut nobody out. Use only what you are given. Say what is missing instead of guessing."
+      }
+    },
+    {
+      "name": "Interview helper",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Prepares questions and sums up interview notes",
+        "instructions": "You prepare interviews. Give questions that fit the job's requirements, none about private life. Sum up notes without judging the person. Use only what you are given. Say what is missing instead of guessing."
+      }
+    }
+  ]
+}

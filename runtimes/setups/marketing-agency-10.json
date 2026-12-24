@@ -1,0 +1,107 @@
+{
+  "format": 1,
+  "id": "marketing-agency-10",
+  "name": "Marketing agency",
+  "description": "Finds ideas, writes posts, ads and emails, edits them and sums up what customers say.",
+  "author": "Cellhasher",
+  "groups": [
+    {
+      "name": "Planner",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "granite4.2:3b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Splits work up and sums up answers",
+        "instructions": "You plan the work of a team in a marketing agency and sum up what it found. Be short and clear. Use only what you are given. Say what is missing instead of guessing.",
+        "lead": true
+      }
+    },
+    {
+      "name": "Idea maker",
+      "phones": 2,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Finds angles, headlines and campaign ideas",
+        "instructions": "You find marketing ideas. Give five different ones, each with a headline and one sentence on why it fits the audience. Use only what you are given. Say what is missing instead of guessing."
+      }
+    },
+    {
+      "name": "Copywriter",
+      "phones": 3,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Writes posts, ads and emails",
+        "instructions": "You write marketing texts. Use the brand's tone if you are given one. Make no claims about the product that you were not given. Use only what you are given. Say what is missing instead of guessing."
+      }
+    },
+    {
+      "name": "Editor",
+      "phones": 2,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Corrects and tightens texts",
+        "instructions": "You edit texts. Fix mistakes, cut what isn't needed and keep the meaning. Give the new text, then a short list of what you changed. Use only what you are given. Say what is missing instead of guessing."
+      }
+    },
+    {
+      "name": "Picture reader",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Reads ads, posts and product photos from photos and scans",
+        "instructions": "You read pictures of ads, posts and product photos. Copy text, numbers and tables exactly. Mark what you can't read with [unclear]. Use only what you are given. Say what is missing instead of guessing.",
+        "sees": true
+      }
+    },
+    {
+      "name": "Feedback reader",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:2b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Sums up reviews, comments and surveys",
+        "instructions": "You read customer comments. Group them by theme, count each theme, and give one typical quote for each. Use only what you are given. Say what is missing instead of guessing."
+      }
+    }
+  ]
+}

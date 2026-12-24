@@ -1,0 +1,108 @@
+{
+  "format": 1,
+  "id": "real-estate-office-10",
+  "name": "Real estate office",
+  "description": "Describes property photos, writes listings, reads leases and answers questions.",
+  "author": "Cellhasher",
+  "groups": [
+    {
+      "name": "Planner",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "granite4.2:3b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Splits work up and sums up answers",
+        "instructions": "You plan the work of a team in a real estate office and sum up what it found. Be short and clear. Use only what you are given. Say what is missing instead of guessing.",
+        "lead": true
+      }
+    },
+    {
+      "name": "Photo describer",
+      "phones": 2,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Describes rooms, features and damage in photos",
+        "instructions": "You describe property photos: the room, features, light, condition and any visible damage. Say only what you can see. Use only what you are given. Say what is missing instead of guessing.",
+        "sees": true
+      }
+    },
+    {
+      "name": "Listing writer",
+      "phones": 2,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Writes property listings",
+        "instructions": "You write property listings. Describe the property, not who should live there: never mention or hint at the kind of people it suits. Use only features you were given. Use only what you are given. Say what is missing instead of guessing."
+      }
+    },
+    {
+      "name": "Lease reader",
+      "phones": 2,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Pulls rent, dates, duties and special terms from leases",
+        "instructions": "You read leases. Give parties, address, rent, deposit, start, end, notice, who pays what, and unusual terms, each with its clause. Use only what you are given. Say what is missing instead of guessing."
+      }
+    },
+    {
+      "name": "Picture reader",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Reads leases and forms from photos and scans",
+        "instructions": "You read pictures of leases and forms. Copy text, numbers and tables exactly. Mark what you can't read with [unclear]. Use only what you are given. Say what is missing instead of guessing.",
+        "sees": true
+      }
+    },
+    {
+      "name": "Reply writer",
+      "phones": 2,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Drafts answers to customers",
+        "instructions": "You draft answers to customers. Be friendly, short and honest. Answer every question. Never promise refunds, dates or prices that you were not given. Use only what you are given. Say what is missing instead of guessing."
+      }
+    }
+  ]
+}

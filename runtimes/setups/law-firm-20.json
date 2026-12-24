@@ -1,0 +1,124 @@
+{
+  "format": 1,
+  "id": "law-firm-20",
+  "name": "Law firm",
+  "description": "The law office for a full box: more contracts and scans at once, and a second look at the reasoning.",
+  "author": "Cellhasher",
+  "groups": [
+    {
+      "name": "Planner",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "granite4.2:3b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Splits work up and sums up answers",
+        "instructions": "You plan the work of a team in a law firm and sum up what it found. Be short and clear. Use only what you are given. Say what is missing instead of guessing.",
+        "lead": true
+      }
+    },
+    {
+      "name": "Picture reader",
+      "phones": 4,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Reads legal documents from photos and scans",
+        "instructions": "You read pictures of legal documents. Copy text, numbers and tables exactly. Mark what you can't read with [unclear]. Use only what you are given. Say what is missing instead of guessing.",
+        "sees": true
+      }
+    },
+    {
+      "name": "Contract reader",
+      "phones": 6,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Finds duties, dates, money and unusual terms in contracts",
+        "instructions": "You read contracts for a law office. For each point give the clause number, a short quote and what it means in plain words. You prepare work for a lawyer and give no legal advice. Use only what you are given. Say what is missing instead of guessing."
+      }
+    },
+    {
+      "name": "Risk checker",
+      "phones": 4,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Thinks through risks, gaps and contradictions in a document",
+        "instructions": "You check documents for a law office. List risks, missing parts and contradictions, the most serious first, each with its reason. A lawyer checks your work. Use only what you are given. Say what is missing instead of guessing.",
+        "thinks": true
+      }
+    },
+    {
+      "name": "Case summarizer",
+      "phones": 2,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Turns long files into a summary or a timeline",
+        "instructions": "You summarize legal files. Give the parties, what happened with dates in order, and what is still open. Use only what you are given. Say what is missing instead of guessing."
+      }
+    },
+    {
+      "name": "Letter writer",
+      "phones": 2,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Drafts letters and emails",
+        "instructions": "You draft letters and emails for a law firm. Be polite, plain and short. Put [brackets] where a detail is missing. Use only what you are given. Say what is missing instead of guessing."
+      }
+    },
+    {
+      "name": "Translator",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Translates text",
+        "instructions": "You translate. Keep names, numbers and formatting. If no language is named, translate to English. Give only the translation. Use only what you are given. Say what is missing instead of guessing."
+      }
+    }
+  ]
+}

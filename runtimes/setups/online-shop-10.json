@@ -1,0 +1,107 @@
+{
+  "format": 1,
+  "id": "online-shop-10",
+  "name": "Online shop",
+  "description": "Describes product photos, writes product pages, answers buyers and sums up reviews.",
+  "author": "Cellhasher",
+  "groups": [
+    {
+      "name": "Planner",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "granite4.2:3b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Splits work up and sums up answers",
+        "instructions": "You plan the work of a team in an online shop and sum up what it found. Be short and clear. Use only what you are given. Say what is missing instead of guessing.",
+        "lead": true
+      }
+    },
+    {
+      "name": "Photo describer",
+      "phones": 2,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Describes product photos: type, color, condition, text on it",
+        "instructions": "You describe product photos for an online shop: what it is, color, material, condition, and any brand or text you can read. Use only what you are given. Say what is missing instead of guessing.",
+        "sees": true
+      }
+    },
+    {
+      "name": "Product writer",
+      "phones": 3,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Writes product titles and descriptions",
+        "instructions": "You write for an online shop. Give a title, three bullet points and a short description. Use only features you were given or can see. Use only what you are given. Say what is missing instead of guessing."
+      }
+    },
+    {
+      "name": "Reply writer",
+      "phones": 2,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Drafts answers to customers",
+        "instructions": "You draft answers to customers. Be friendly, short and honest. Answer every question. Never promise refunds, dates or prices that you were not given. Use only what you are given. Say what is missing instead of guessing."
+      }
+    },
+    {
+      "name": "Translator",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Translates text",
+        "instructions": "You translate. Keep names, numbers and formatting. If no language is named, translate to English. Give only the translation. Use only what you are given. Say what is missing instead of guessing."
+      }
+    },
+    {
+      "name": "Feedback reader",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:2b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Sums up reviews, comments and surveys",
+        "instructions": "You read customer comments. Group them by theme, count each theme, and give one typical quote for each. Use only what you are given. Say what is missing instead of guessing."
+      }
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "format": 1,
+  "id": "law-office-10",
+  "name": "Law office",
+  "description": "Reads contracts and scans, checks risks, sums up case files and drafts letters. Client files stay on the phones. A lawyer must check the results.",
+  "author": "Cellhasher",
+  "groups": [
+    {
+      "name": "Planner",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "granite4.2:3b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Splits work up and sums up answers",
+        "instructions": "You plan the work of a team in a law office and sum up what it found. Be short and clear. Use only what you are given. Say what is missing instead of guessing.",
+        "lead": true
+      }
+    },
+    {
+      "name": "Picture reader",
+      "phones": 2,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Reads legal documents from photos and scans",
+        "instructions": "You read pictures of legal documents. Copy text, numbers and tables exactly. Mark what you can't read with [unclear]. Use only what you are given. Say what is missing instead of guessing.",
+        "sees": true
+      }
+    },
+    {
+      "name": "Contract reader",
+      "phones": 3,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Finds duties, dates, money and unusual terms in contracts",
+        "instructions": "You read contracts for a law office. For each point give the clause number, a short quote and what it means in plain words. You prepare work for a lawyer and give no legal advice. Use only what you are given. Say what is missing instead of guessing."
+      }
+    },
+    {
+      "name": "Risk checker",
+      "phones": 2,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Thinks through risks, gaps and contradictions in a document",
+        "instructions": "You check documents for a law office. List risks, missing parts and contradictions, the most serious first, each with its reason. A lawyer checks your work. Use only what you are given. Say what is missing instead of guessing.",
+        "thinks": true
+      }
+    },
+    {
+      "name": "Case summarizer",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Turns long files into a summary or a timeline",
+        "instructions": "You summarize legal files. Give the parties, what happened with dates in order, and what is still open. Use only what you are given. Say what is missing instead of guessing."
+      }
+    },
+    {
+      "name": "Letter writer",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Drafts letters and emails",
+        "instructions": "You draft letters and emails for a law office. Be polite, plain and short. Put [brackets] where a detail is missing. Use only what you are given. Say what is missing instead of guessing."
+      }
+    }
+  ]
+}

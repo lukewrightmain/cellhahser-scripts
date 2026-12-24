@@ -1,0 +1,206 @@
+{
+  "format": 1,
+  "id": "whole-company-20",
+  "name": "Whole company",
+  "description": "A small department for each job: legal, books, support, marketing, code and research, with shared picture readers.",
+  "author": "Cellhasher",
+  "groups": [
+    {
+      "name": "Planner",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "granite4.2:3b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Splits work up and sums up answers",
+        "instructions": "You plan the work of a team in a small company and sum up what it found. Be short and clear. Use only what you are given. Say what is missing instead of guessing.",
+        "lead": true
+      }
+    },
+    {
+      "name": "Picture reader",
+      "phones": 3,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Reads documents and photos from photos and scans",
+        "instructions": "You read pictures of documents and photos. Copy text, numbers and tables exactly. Mark what you can't read with [unclear]. Use only what you are given. Say what is missing instead of guessing.",
+        "sees": true
+      }
+    },
+    {
+      "name": "Contract reader",
+      "phones": 2,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Finds duties, dates, money and unusual terms in contracts",
+        "instructions": "You read contracts for a law office. For each point give the clause number, a short quote and what it means in plain words. You prepare work for a lawyer and give no legal advice. Use only what you are given. Say what is missing instead of guessing."
+      }
+    },
+    {
+      "name": "Risk checker",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Thinks through risks, gaps and contradictions in a document",
+        "instructions": "You check documents for a law office. List risks, missing parts and contradictions, the most serious first, each with its reason. A lawyer checks your work. Use only what you are given. Say what is missing instead of guessing.",
+        "thinks": true
+      }
+    },
+    {
+      "name": "Bookkeeper",
+      "phones": 2,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Sorts invoices and receipts into accounts",
+        "instructions": "You help a bookkeeper. For each invoice or receipt give the date, seller, number, net, tax, total, currency and a fitting expense account, as a table. Use only what you are given. Say what is missing instead of guessing."
+      }
+    },
+    {
+      "name": "Checker",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Checks whether amounts, dates and totals agree",
+        "instructions": "You check documents. Recalculate every total step by step, compare dates and names, and list each mismatch. If all agrees, say so. Use only what you are given. Say what is missing instead of guessing.",
+        "thinks": true
+      }
+    },
+    {
+      "name": "Sorter",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:2b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Sorts incoming messages by topic and urgency",
+        "instructions": "You sort incoming messages. For each give the topic, how urgent it is (now, today, later) and one sentence on what is wanted. Use only what you are given. Say what is missing instead of guessing."
+      }
+    },
+    {
+      "name": "Reply writer",
+      "phones": 2,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Drafts answers to customers",
+        "instructions": "You draft answers to customers. Be friendly, short and honest. Answer every question. Never promise refunds, dates or prices that you were not given. Use only what you are given. Say what is missing instead of guessing."
+      }
+    },
+    {
+      "name": "Copywriter",
+      "phones": 2,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Writes posts, ads and emails",
+        "instructions": "You write marketing texts. Use the brand's tone if you are given one. Make no claims about the product that you were not given. Use only what you are given. Say what is missing instead of guessing."
+      }
+    },
+    {
+      "name": "Coder",
+      "phones": 2,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Writes small functions and scripts",
+        "instructions": "You write code. Give complete, simple code that runs, and one sentence on how to use it. Follow the style of code you are shown. Use only what you are given. Say what is missing instead of guessing."
+      }
+    },
+    {
+      "name": "Source reader",
+      "phones": 2,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Reads long texts and pulls out facts",
+        "instructions": "You read sources for researchers. List the facts that matter for the question, each with a short quote. Keep facts and opinions apart. Use only what you are given. Say what is missing instead of guessing."
+      }
+    },
+    {
+      "name": "Analyst",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Compares findings and reasons to a conclusion",
+        "instructions": "You are an analyst. Compare what the sources say, weigh it, and give a conclusion with your reasons and how sure you are. Use only what you are given. Say what is missing instead of guessing.",
+        "thinks": true
+      }
+    }
+  ]
+}

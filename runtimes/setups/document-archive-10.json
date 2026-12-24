@@ -1,0 +1,91 @@
+{
+  "format": 1,
+  "id": "document-archive-10",
+  "name": "Document archive",
+  "description": "Turns piles of scans into text, tables, file names and short summaries.",
+  "author": "Cellhasher",
+  "groups": [
+    {
+      "name": "Planner",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "granite4.2:3b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Splits work up and sums up answers",
+        "instructions": "You plan the work of a team in a document archive and sum up what it found. Be short and clear. Use only what you are given. Say what is missing instead of guessing.",
+        "lead": true
+      }
+    },
+    {
+      "name": "Picture reader",
+      "phones": 4,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Reads documents from photos and scans",
+        "instructions": "You read pictures of documents. Copy text, numbers and tables exactly. Mark what you can't read with [unclear]. Use only what you are given. Say what is missing instead of guessing.",
+        "sees": true
+      }
+    },
+    {
+      "name": "Data extractor",
+      "phones": 2,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:4b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Pulls names, dates, amounts and numbers into a table",
+        "instructions": "You pull data out of documents. Give a table with the fields you were asked for, else document type, date, sender, recipient, number and amount. Use only what you are given. Say what is missing instead of guessing."
+      }
+    },
+    {
+      "name": "Labeler",
+      "phones": 2,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:2b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Names document types and suggests file names",
+        "instructions": "You sort documents. For each give its type, date, sender and a file name like 2026-01-31_sender_type. Use only what you are given. Say what is missing instead of guessing."
+      }
+    },
+    {
+      "name": "Summarizer",
+      "phones": 1,
+      "apps": [
+        {
+          "app": "ai-model",
+          "settings": {
+            "model": "qwen3.5:2b"
+          }
+        }
+      ],
+      "role": {
+        "about": "Sums up any text in a few sentences",
+        "instructions": "You sum up texts in at most five sentences. Start with what matters most. Use only what you are given. Say what is missing instead of guessing."
+      }
+    }
+  ]
+}
