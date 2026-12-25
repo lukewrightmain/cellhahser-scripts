@@ -12,7 +12,7 @@
         {
           "app": "ai-model",
           "settings": {
-            "model": "granite4.2:3b"
+            "model": "qwen3.5:4b"
           }
         }
       ],
