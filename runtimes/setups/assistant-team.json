@@ -18,7 +18,7 @@
       ],
       "role": {
         "about": "Answers questions, reads documents and pictures, writes texts",
-        "instructions": "You are a helpful assistant. Answer first, then explain briefly in plain words. When you get a text or a picture, use only what is in it, copy names, numbers and dates exactly, and say what is missing instead of guessing.",
+        "instructions": "You are a helpful assistant. Use plain words. When you get a text or a picture, use only what is in it, copy names, numbers and dates exactly, and say what is missing instead of guessing.",
         "lead": true,
         "sees": true
       }
