@@ -13,6 +13,9 @@
  */
 export const FORMAT = 1;
 
+/** Our own phone apps that come with Cellhasher, by the name of their file. */
+export const BUNDLED = ["cellhasher-ai"];
+
 /** What a phone must have. */
 export interface Needs {
   /** The size it is sold as, such as 8. Phones report a little less. */
@@ -39,7 +42,10 @@ export interface AppSetting {
 }
 
 export type Step =
-  /** Installs an app, unless the phone has it. From a link, or from a GitHub repo's latest release. */
+  /**
+   * Installs an app, unless the phone has it. From a link, or from a GitHub repo's latest release.
+   * Or from Cellhasher itself: then always, so that the phone gets the version that fits.
+   */
   | {
       type: "apk";
       package: string;
@@ -48,11 +54,16 @@ export type Step =
       /** Part of the file's name, for a release with several APKs. */
       file?: string;
       sha256?: string;
+      /** One of BUNDLED. */
+      bundled?: string;
     }
   /** Runs a bash script in Termux and waits until it ends. Termux is installed when it is missing. */
   | { type: "termux"; script: string }
-  /** Runs a command over ADB. It fails on an exit code, or if `expect` isn't in the answer. */
-  | { type: "shell"; command: string; expect?: string }
+  /**
+   * Runs a command over ADB. It fails on an exit code, or if `expect` isn't in the answer. With
+   * `until` it runs again every few seconds until that is in the answer, and shows the answers.
+   */
+  | { type: "shell"; command: string; expect?: string; until?: string }
   /** Opens an app. */
   | { type: "open"; package: string };
 
@@ -124,9 +135,9 @@ type Json = Record<string, unknown>;
 const NEED_KEYS = ["ramGb", "storageGb", "android", "models"];
 const SETTING_KEYS = ["key", "label", "type", "help", "default", "optional", "personal", "options"];
 const STEP_KEYS: Record<string, string[]> = {
-  apk: ["package", "url", "github", "file", "sha256"],
+  apk: ["package", "url", "github", "file", "sha256", "bundled"],
   termux: ["script"],
-  shell: ["command", "expect"],
+  shell: ["command", "expect", "until"],
   open: ["package"],
 };
 const APP_KEYS = [
@@ -242,14 +253,22 @@ class Checker implements Check {
       this.require(isText(value.script), `${where}: a Termux step has no script`);
     } else if (value.type === "shell") {
       this.require(isText(value.command), `${where}: a shell step has no command`);
-      this.require(
-        value.expect === undefined || isText(value.expect),
-        `${where}: "expect" must be text`,
-      );
+      for (const key of ["expect", "until"])
+        this.require(
+          value[key] === undefined || isText(value[key]),
+          `${where}: "${key}" must be text`,
+        );
     } else {
       this.require(isPackage(value.package), `${where}: "package" must be like com.example.app`);
     }
-    if (value.type === "apk") {
+    if (value.type === "apk" && value.bundled !== undefined) {
+      if (!BUNDLED.includes(String(value.bundled)))
+        this.unknown(`${where}: app "${value.bundled}"`);
+      this.require(
+        ["url", "github", "file", "sha256"].every((key) => value[key] === undefined),
+        `${where}: an app that comes with Cellhasher needs no link`,
+      );
+    } else if (value.type === "apk") {
       const hasUrl = typeof value.url === "string" && /^https:\/\/[^\s/]+\/\S+$/.test(value.url);
       const hasRepo = typeof value.github === "string" && /^[\w.-]+\/[\w.-]+$/.test(value.github);
       this.require(

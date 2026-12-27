@@ -39,9 +39,9 @@ steps below. For example, an app that comes as an APK:
 
 | Step | What it does |
 |---|---|
-| `apk` | installs `package`, unless the phone has it, from `url` or from the latest release of `github` (`file` is part of the file's name). `sha256` makes sure it is that exact file |
+| `apk` | installs `package`, unless the phone has it, from `url` or from the latest release of `github` (`file` is part of the file's name). `sha256` makes sure it is that exact file. `bundled` instead of a link: one of our own apps that come with Cellhasher, such as `cellhasher-ai`, always installed in the version that fits |
 | `termux` | runs `script` with bash in Termux and waits for it to end. It fails when the exit code isn't 0, and the last lines are shown |
-| `shell` | runs `command` over ADB. It fails on the exit code, or when `expect` isn't in the answer |
+| `shell` | runs `command` over ADB. It fails on the exit code, or when `expect` isn't in the answer. With `until` it runs again every few seconds until that is in the answer, and shows the answers meanwhile |
 | `open` | opens `package` |
 
 - Settings reach scripts as variables: `model` is `$CH_MODEL`. Always put them in quotes. `personal` ones are asked at
