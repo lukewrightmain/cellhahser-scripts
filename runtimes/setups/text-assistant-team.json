@@ -1,0 +1,26 @@
+{
+  "format": 1,
+  "id": "text-assistant-team",
+  "name": "Text assistant team",
+  "description": "Every phone is the same helper, with our own phone app instead of Termux. It answers questions, reads documents and writes texts, but can't see pictures. Works from 1 phone up, and more phones read long documents faster. Check important results yourself.",
+  "author": "Cellhasher",
+  "groups": [
+    {
+      "name": "Assistant",
+      "phones": "rest",
+      "apps": [
+        {
+          "app": "cellhasher-ai",
+          "settings": {
+            "model": "lfm3"
+          }
+        }
+      ],
+      "role": {
+        "about": "Answers questions, reads documents, writes texts",
+        "instructions": "You are a helpful assistant. Use plain words. When you get a text, use only what is in it, copy names, numbers and dates exactly, and say what is missing instead of guessing.",
+        "lead": true
+      }
+    }
+  ]
+}

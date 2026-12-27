@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "id": "cellhasher-ai",
+  "name": "Cellhasher AI",
+  "description": "Our own phone app for AI models. The model runs on the phone itself, without Termux, and on phones with a Snapdragon 888 also on the AI chip. It reads and writes texts, no pictures.",
+  "category": "AI",
+  "needs": {
+    "android": 9,
+    "ramGb": 4,
+    "storageGb": 3
+  },
+  "settings": [
+    {
+      "key": "model",
+      "label": "Model",
+      "type": "choice",
+      "help": "LFM3 is made by Liquid AI. Companies with a yearly revenue of 10 million dollars or more need their own license from Liquid AI.",
+      "options": [
+        {
+          "value": "lfm3",
+          "label": "LFM3 1.7B"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "type": "apk",
+      "package": "com.cellhasher.ai",
+      "bundled": "cellhasher-ai"
+    },
+    {
+      "type": "open",
+      "package": "com.cellhasher.ai"
+    },
+    {
+      "type": "shell",
+      "until": "Started",
+      "command": "on=$(content call --uri content://com.cellhasher.ai --method serve --arg on 2>&1)\ncase \"$on\" in *'\"serve\":true'*) ;; *'\"error\":\"'*) on=${on#*'\"error\":\"'}; echo \"${on%%'\"'*}\"; exit 1 ;; *) echo \"$on\"; exit 1 ;; esac\ncontent call --uri content://com.cellhasher.ai --method get --arg \"$CH_MODEL ${https_proxy##*:}\" > /dev/null && echo Started"
+    },
+    {
+      "type": "shell",
+      "command": "s=$(content call --uri content://com.cellhasher.ai --method status 2>&1)\ncase \"$s\" in\n  *'\"error\":\"'*) s=${s#*'\"error\":\"'}; echo \"${s%%'\"'*}\"; exit 1 ;;\n  *'\"step\":\"none\"'*'\"serve\":true'*) ;;\n  *'\"step\":\"none\"'*) echo \"The app doesn't answer for Cellhasher.\"; exit 1 ;;\n  *'\"step\":\"'*) p=${s#*'\"percent\":'}; s=${s#*'\"step\":\"'}; s=${s%%'\"'*}\n    case \"$s\" in loading) s=\"Downloading the model\" ;; waiting) s=\"Waiting for the internet\" ;; checking) s=\"Checking the model\" ;; preparing) s=\"Preparing the model\" ;; esac\n    echo \"$s: ${p%%,*}%\"; exit 0 ;;\n  *) echo \"The app gave no answer: $s\"; exit 1 ;;\nesac\ncase \"$s\" in *'\"models\":['*\"\\\"$CH_MODEL\\\"\"*'],\"chosen\"'*) echo \"Ready: $CH_MODEL\" ;; *) echo \"$CH_MODEL is missing\"; exit 1 ;; esac",
+      "until": "Ready: "
+    }
+  ],
+  "chat": {
+    "port": 11436,
+    "model": "model"
+  }
+}
