@@ -40,7 +40,7 @@
     },
     {
       "type": "shell",
-      "command": "s=$(content call --uri content://com.cellhasher.ai --method status 2>&1)\ncase \"$s\" in\n  *'\"error\":\"'*) s=${s#*'\"error\":\"'}; echo \"${s%%'\"'*}\"; exit 1 ;;\n  *'\"step\":\"none\"'*'\"serve\":true'*) ;;\n  *'\"step\":\"none\"'*) echo \"The app doesn't answer for Cellhasher.\"; exit 1 ;;\n  *'\"step\":\"'*) p=${s#*'\"percent\":'}; s=${s#*'\"step\":\"'}; s=${s%%'\"'*}\n    case \"$s\" in loading) s=\"Downloading $CH_MODEL\" ;; waiting) s=\"Waiting for the internet\" ;; checking) s=\"Checking $CH_MODEL\" ;; preparing) s=\"Preparing $CH_MODEL\" ;; esac\n    echo \"$s: ${p%%,*}%\"; exit 0 ;;\n  *) echo \"The app gave no answer: $s\"; exit 1 ;;\nesac\ncase \"$s\" in *'\"models\":['*\"\\\"$CH_MODEL\\\"\"*'],\"chosen\"'*) echo \"Ready: $CH_MODEL\" ;; *) echo \"$CH_MODEL is missing\"; exit 1 ;; esac",
+      "command": "s=$(content call --uri content://com.cellhasher.ai --method status 2>&1)\ncase \"$s\" in\n  *'\"error\":\"'*) s=${s#*'\"error\":\"'}; echo \"${s%%'\"'*}\"; exit 1 ;;\n  *'\"step\":\"none\"'*'\"serve\":true'*) ;;\n  *'\"step\":\"none\"'*) echo \"The app doesn't answer for Cellhasher.\"; exit 1 ;;\n  *'\"step\":\"'*) p=${s#*'\"percent\":'}; s=${s#*'\"step\":\"'}; s=${s%%'\"'*}\n    case \"$s\" in loading) s=\"Downloading the model\" ;; waiting) s=\"Waiting for the internet\" ;; checking) s=\"Checking the model\" ;; preparing) s=\"Preparing the model\" ;; esac\n    echo \"$s: ${p%%,*}%\"; exit 0 ;;\n  *) echo \"The app gave no answer: $s\"; exit 1 ;;\nesac\ncase \"$s\" in *'\"models\":['*\"\\\"$CH_MODEL\\\"\"*'],\"chosen\"'*) echo \"Ready: $CH_MODEL\" ;; *) echo \"$CH_MODEL is missing\"; exit 1 ;; esac",
       "until": "Ready: "
     }
   ],
